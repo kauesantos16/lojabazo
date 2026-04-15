@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de Descrição — Bazo</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bazo-brown: #8B4513;
+    --bazo-dark: #1a0f00;
+    --bazo-cream: #fdf6ee;
+    --bazo-light: #f5ece0;
+    --bazo-border: #e8d9c5;
+    --bazo-muted: #9a8070;
+    --bazo-accent: #c0622a;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bazo-cream);
+    color: var(--bazo-dark);
+    min-height: 100vh;
+  }
+
+  /* TOPBAR */
+  .topbar {
+    background: var(--bazo-dark);
+    color: #fff;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .topbar-badge {
+    background: #fff;
+    color: var(--bazo-dark);
+    border-radius: 20px;
+    padding: 3px 10px 3px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* HEADER */
+  .header {
+    border-bottom: 1px solid var(--bazo-border);
+    background: var(--bazo-cream);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-family: 'Sora', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--bazo-brown);
+    letter-spacing: 0.04em;
+  }
+  .header-tag {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--bazo-muted);
+    background: var(--bazo-light);
+    border: 1px solid var(--bazo-border);
+    border-radius: 20px;
+    padding: 4px 14px;
+    letter-spacing: 0.03em;
+  }
+
+  /* LAYOUT */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .page-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--bazo-dark);
+    margin-bottom: 6px;
+  }
+  .page-sub {
+    font-size: 14px;
+    color: var(--bazo-muted);
+    margin-bottom: 40px;
+  }
+
+  /* CARD */
+  .card {
+    background: #fff;
+    border: 1px solid var(--bazo-border);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+  }
+  .card-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--bazo-brown);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--bazo-brown);
+    border-radius: 50%;
+  }
+
+  /* INPUTS */
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--bazo-muted);
+    margin-bottom: 6px;
+  }
+  input[type="text"], input[type="url"] {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--bazo-border);
+    border-radius: var(--radius);
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    color: var(--bazo-dark);
+    background: var(--bazo-cream);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input[type="text"]:focus, input[type="url"]:focus {
+    border-color: var(--bazo-brown);
+    background: #fff;
+  }
+
+  /* TOOLBAR */
+  .toolbar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .tool-btn {
+    background: var(--bazo-cream);
+    border: 1px solid var(--bazo-border);
+    border-radius: 7px;
+    padding: 6px 13px;
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--bazo-dark);
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tool-btn:hover {
+    background: var(--bazo-light);
+    border-color: var(--bazo-brown);
+    color: var(--bazo-brown);
+  }
+  .tool-btn.bold-btn { font-weight: 700; }
+  .tool-btn.italic-btn { font-style: italic; }
+
+  /* EDITOR */
+  #editor {
+    width: 100%;
+    min-height: 160px;
+    padding: 14px;
+    border: 1px solid var(--bazo-border);
+    border-radius: var(--radius);
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    color: var(--bazo-dark);
+    background: var(--bazo-cream);
+    outline: none;
+    line-height: 1.7;
+    resize: vertical;
+    transition: border-color 0.2s;
+  }
+  #editor:focus {
+    border-color: var(--bazo-brown);
+    background: #fff;
+  }
+  .editor-hint {
+    font-size: 12px;
+    color: var(--bazo-muted);
+    margin-top: 8px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--bazo-border);
+    margin: 24px 0;
+  }
+
+  /* BTN GERAR */
+  .btn-gerar {
+    width: 100%;
+    padding: 15px;
+    background: var(--bazo-dark);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-gerar:hover { background: var(--bazo-accent); }
+  .btn-gerar:active { transform: scale(0.99); }
+
+  /* OUTPUT */
+  #output-section {
+    display: none;
+  }
+  .output-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 0;
+    border-bottom: 2px solid var(--bazo-border);
+  }
+  .tab-btn {
+    padding: 10px 20px;
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--bazo-muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    color: var(--bazo-brown);
+    border-bottom-color: var(--bazo-brown);
+    font-weight: 700;
+  }
+
+  .tab-panel { display: none; padding-top: 20px; }
+  .tab-panel.active { display: block; }
+
+  /* CODE OUTPUT */
+  .code-wrapper {
+    position: relative;
+  }
+  #html-output {
+    width: 100%;
+    min-height: 160px;
+    padding: 16px;
+    background: var(--bazo-dark);
+    color: #e8d9c5;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    resize: vertical;
+    outline: none;
+  }
+  .btn-copy {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #e8d9c5;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-copy:hover { background: rgba(255,255,255,0.15); }
+  .btn-copy.copied { color: #7ec88a; border-color: #7ec88a; }
+
+  /* PREVIEW */
+  #preview-frame {
+    width: 100%;
+    min-height: 380px;
+    border: 1px solid var(--bazo-border);
+    border-radius: var(--radius);
+    background: #fff;
+  }
+
+  /* SUCCESS TOAST */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--bazo-dark);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: transform 0.3s ease;
+    z-index: 999;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* PREVIEW INLINE */
+  .preview-inner {
+    padding: 20px;
+  }
+  .preview-video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #000;
+  }
+  .preview-video-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+  .preview-text {
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #1a0f00;
+  }
+
+  @media (max-width: 600px) {
+    .header { padding: 14px 20px; }
+    .main { padding: 32px 16px 60px; }
+    .card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+
+
+<header class="header">
+  <div class="logo">BAZO</div>
+  <span class="header-tag">Gerador de Descrição</span>
+</header>
+
+<main class="main">
+  <h1 class="page-title">Gerador de Descrição de Produto</h1>
+  <p class="page-sub">Cole o link do YouTube e escreva o texto — o código HTML é gerado na hora.</p>
+
+  <!-- VÍDEO -->
+  <div class="card">
+    <div class="card-title">Vídeo do YouTube</div>
+    <label for="yt-url">URL do vídeo</label>
+    <input type="url" id="yt-url" placeholder="https://www.youtube.com/watch?v=..." />
+  </div>
+
+  <!-- TEXTO -->
+  <div class="card">
+    <div class="card-title">Texto da Descrição</div>
+    <div class="toolbar">
+      <button class="tool-btn bold-btn" onclick="formatText('bold')" title="Negrito">
+        <b>B</b> Negrito
+      </button>
+      <button class="tool-btn italic-btn" onclick="formatText('italic')" title="Itálico">
+        <i>I</i> Itálico
+      </button>
+      <button class="tool-btn" onclick="formatText('insertUnorderedList')" title="Lista">
+        ☰ Lista
+      </button>
+      <button class="tool-btn" onclick="formatText('insertParagraph')" title="Parágrafo">
+        ¶ Parágrafo
+      </button>
+    </div>
+    <div id="editor" contenteditable="true" spellcheck="true">
+      Escreva aqui a descrição do produto...
+    </div>
+    <p class="editor-hint">Selecione o texto e clique nos botões para formatar.</p>
+  </div>
+
+  <button class="btn-gerar" onclick="gerarCodigo()">
+    ⚡ Gerar Código HTML
+  </button>
+
+  <!-- OUTPUT -->
+  <div id="output-section">
+    <div class="divider"></div>
+    <div class="card" style="padding-bottom:0">
+      <div class="card-title">Resultado</div>
+      <div class="output-tabs">
+        <button class="tab-btn active" onclick="switchTab('code', this)">Código HTML</button>
+        <button class="tab-btn" onclick="switchTab('preview', this)">Preview</button>
+      </div>
+
+      <div id="tab-code" class="tab-panel active">
+        <div class="code-wrapper">
+          <textarea id="html-output" readonly></textarea>
+          <button class="btn-copy" id="btn-copy" onclick="copiarCodigo()">Copiar</button>
+        </div>
+        <p style="font-size:12px;color:var(--bazo-muted);margin-top:10px;margin-bottom:16px;">
+          Cole esse código no campo de descrição HTML do produto na Nuvemshop.
+        </p>
+      </div>
+
+      <div id="tab-preview" class="tab-panel">
+        <div class="preview-inner" id="preview-inner"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast">✓ Código copiado!</div>
+
+<script>
+  function getYouTubeId(url) {
+    const regexes = [
+      /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/
+    ];
+    for (const r of regexes) {
+      const m = url.match(r);
+      if (m) return m[1];
+    }
+    return null;
+  }
+
+  function formatText(cmd) {
+    document.getElementById('editor').focus();
+    document.execCommand(cmd, false, null);
+  }
+
+  function gerarCodigo() {
+    const url = document.getElementById('yt-url').value.trim();
+    const editorHtml = document.getElementById('editor').innerHTML;
+    const cleanText = editorHtml === 'Escreva aqui a descrição do produto...' ? '' : editorHtml;
+
+    let videoBlock = '';
+    let previewVideo = '';
+
+    if (url) {
+      const id = getYouTubeId(url);
+      if (!id) {
+        alert('URL do YouTube inválida. Verifique e tente novamente.');
+        return;
+      }
+      const embedUrl = `https://www.youtube.com/embed/${id}`;
+      videoBlock = `<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;margin-bottom:18px;">
+  <iframe src="${embedUrl}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;" allowfullscreen loading="lazy"></iframe>
+</div>`;
+      previewVideo = `<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;background:#000;margin-bottom:18px;">
+        <iframe src="${embedUrl}" style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;" allowfullscreen loading="lazy"></iframe>
+      </div>`;
+    }
+
+    const textBlock = cleanText
+      ? `<div style="font-size:14px;line-height:1.8;color:#1a1a1a;">\n  ${cleanText}\n</div>`
+      : '';
+
+    const html = [videoBlock, textBlock].filter(Boolean).join('\n');
+
+    if (!html.trim()) {
+      alert('Preencha pelo menos o vídeo ou o texto.');
+      return;
+    }
+
+    document.getElementById('html-output').value = html;
+
+    // Preview
+    document.getElementById('preview-inner').innerHTML = (previewVideo || '') +
+      (cleanText ? `<div style="font-size:14px;line-height:1.8;color:#1a1a1a;">${cleanText}</div>` : '');
+
+    document.getElementById('output-section').style.display = 'block';
+    document.getElementById('output-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+  }
+
+  function copiarCodigo() {
+    const ta = document.getElementById('html-output');
+    ta.select();
+    document.execCommand('copy');
+    const btn = document.getElementById('btn-copy');
+    btn.textContent = '✓ Copiado!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2000);
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+</script>
+</body>
+</html>
